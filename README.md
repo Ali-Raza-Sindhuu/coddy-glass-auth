@@ -1,73 +1,59 @@
-# React + TypeScript + Vite
+# Coddy — Auth UI (Login / Sign Up)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A polished, animated authentication screen built with **React + TypeScript + Tailwind CSS v4**, featuring dark mode, motion transitions, and real-time form validation.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Glassmorphism UI** — frosted-glass login/signup card over a full-bleed background image
+- **Animated form switching** — smooth slide/fade transitions between Login and Sign Up using `framer-motion`
+- **Dark / Light mode** — persisted via `localStorage`, respects system preference on first load
+- **Real-time validation** — inline errors on blur, not just on submit
+- **Password strength meter** — live feedback while signing up
+- **Loading states** — buttons show a spinner during (simulated) submission
+- **Accessible** — labeled inputs, `aria-live` regions, keyboard-navigable icon buttons, visible focus rings
+- **Toast notifications** — success feedback via `react-toastify`
 
-## React Compiler
+## 🛠 Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · react-icons · react-toastify
 
-## Expanding the ESLint configuration
+## 📦 Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm install framer-motion react-icons react-toastify
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+> **Tailwind v4 dark mode note:** this project uses the class strategy. `src/index.css` already includes:
+> ```css
+> @custom-variant dark (&:where(.dark, .dark *));
+> ```
+> The `ThemeContext` toggles a `.dark` class on `<html>` — no extra Tailwind config needed.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📁 Structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── assets/            # background image
+├── components/        # Button, InputForm, LoginForm, SignUpForm,
+│                       SocialIcons, SupportCard, PasswordStrength, ThemeToggle
+├── context/           # ThemeContext (dark/light mode)
+├── pages/             # Login.tsx (main screen)
+├── App.tsx
+└── main.tsx
+```
+
+## 🚀 Deploy
+
+Recommended: deploy to **Vercel** or **Netlify** and link the live demo here.
+
+```
+Live demo: <add-your-link-here>
+```
+
+## 📌 Roadmap / Next Steps
+
+- Connect to a real auth backend (JWT / OAuth)
+- Add Storybook for component-level docs
+- Add unit tests (Vitest + React Testing Library)

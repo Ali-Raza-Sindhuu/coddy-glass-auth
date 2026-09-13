@@ -1,14 +1,15 @@
-import { ToastContainer } from "react-toastify"
-import Login from "./pages/Login"
+import Login from "./pages/Login";
+import { ThemeProvider } from "./context/ThemeContext";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
-
-const App = () => {
+function App() {
   return (
-    <div>
-      <ToastContainer/>
-      <Login/>
-    </div>
-  )
+    <ThemeProvider>
+      <Login />
+      <ToastContainer position="top-right" autoClose={2500} theme="colored" />
+    </ThemeProvider>
+  );
 }
 
-export default App
+export default App;

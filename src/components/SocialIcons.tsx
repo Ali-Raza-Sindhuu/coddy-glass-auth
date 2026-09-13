@@ -1,9 +1,10 @@
-import type { ReactNode } from "react"
+import type { ReactNode, KeyboardEvent } from "react"
 
 type SocialIconsProps = {
     icon? : ReactNode | string,
     style? : string,
-    onClick? : () => void
+    onClick? : () => void,
+    label? : string
 }
 
 
@@ -30,9 +31,26 @@ export const LinkedinIcon = () => (
   </svg>
 );
 
-export const SocialIcons = ({icon,style, onClick} : SocialIconsProps) => {
+export const SocialIcons = ({icon, style, onClick, label} : SocialIconsProps) => {
+  const isInteractive = typeof onClick === "function";
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!isInteractive) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onClick?.();
+    }
+  };
+
   return (
-    <div onClick={onClick} className={`rounded-full text-black  cursor-pointer flex items-center justify-center shrink-0 ${style}`}>
+    <div
+      onClick={onClick}
+      onKeyDown={handleKeyDown}
+      role={isInteractive ? "button" : undefined}
+      tabIndex={isInteractive ? 0 : undefined}
+      aria-label={label}
+      className={`rounded-full text-black cursor-pointer flex items-center justify-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b35] ${style}`}
+    >
         <span>{icon}</span>
     </div>
   )
